@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Playground 3</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .section-title {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .code-area {
+            background-color: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            min-height: 150px;
+        }
+        .console-area {
+            background-color: #000000;
+            color: #00ff00;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            min-height: 100px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .btn {
+            background-color: #4f46e5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #4338ca;
+        }
+    </style>
+</head>
+<body class="p-4">
+<div class="container space-y-8">
+    <h1 class="text-3xl font-bold text-gray-800 text-center">Python Playground 3</h1>
+    <p class="text-center text-gray-600">
+        In this playground, you'll learn about **mutually exclusive events** and how to use Python's decision-making tools to solve problems. Mutually exclusive events are things that can't happen at the same time (like rolling a 2 and a 5 on a single die roll).
+    </p>
+
+    <!-- Part A: Mutually Exclusive Events (Fill in the blanks) -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part A: Rolling a 2 or a 5</h2>
+        <p class="text-gray-700">
+            You roll a single six-sided die. What is the probability of rolling a 2 or a 5? These are mutually exclusive events. Fill in the variables below to calculate the probability.
+        </p>
+        <textarea id="codeEditorA" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part A: Mutually Exclusive Events
+
+# The probability of rolling a 2
+p_2 = # Your number here
+
+# The probability of rolling a 5
+p_5 = # Your number here
+
+# The probability of rolling a 2 OR a 5 is p_2 + p_5
+probability = # Complete the calculation here
+
+# Print the result
+print("The probability of rolling a 2 or a 5 is:", probability)
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('A')" class="btn">Run</button>
+        </div>
+    </div>
+    
+    <!-- Part B: Using "or" in an if statement (Fill in the blanks) -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part B: Die Roll Conditionals</h2>
+        <p class="text-gray-700">
+            A program needs to check if a die roll is a 2 or a 5. Use the `or` keyword to complete the `if` statement below.
+        </p>
+        <textarea id="codeEditorB" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part B: Using "or" in an if statement
+import random
+
+roll = random.randint(1, 6)
+print("You rolled a:", roll)
+
+# Check if the roll is 2 OR 5
+if roll == 2 or # your condition here:
+    print("You rolled a 2 or a 5!")
+else:
+    print("You rolled something else.")
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('B')" class="btn">Run</button>
+        </div>
+    </div>
+
+    <!-- Part C: Not Mutually Exclusive Events (Create from scratch) -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part C: Not Mutually Exclusive Events</h2>
+        <p class="text-gray-700">
+            What is the probability of rolling an even number or a number greater than 4 on a single six-sided die? These events are **not** mutually exclusive because some numbers satisfy both conditions. You'll need to use the formula:
+            <br>
+            P(A or B) = P(A) + P(B) - P(A and B)
+            <br><br>
+            Write a script from scratch that calculates this probability using variables. Remember:
+            <br>
+            Event A (Even Number): {2, 4, 6}
+            <br>
+            Event B (Greater than 4): {5, 6}
+            <br>
+            Event A and B (Both): {6}
+        </p>
+        <textarea id="codeEditorC" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part C: Your code here
+
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('C')" class="btn">Run</button>
+        </div>
+    </div>
+
+    <!-- Part D: Simple If/Else -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part D: Voting Eligibility</h2>
+        <p class="text-gray-700">
+            The voting age is 18. Write a simple `if` statement that checks if a person is old enough to vote. If their age is 18 or greater, print a message saying they are eligible. Otherwise, print a message saying they are not.
+        </p>
+        <textarea id="codeEditorD" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part D: Voting Eligibility
+
+age = 17
+voting_age = 18
+
+if # Your condition here:
+    print("You are eligible to vote.")
+else:
+    print("You are not eligible to vote.")
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('D')" class="btn">Run</button>
+        </div>
+    </div>
+
+    <!-- Part E: If/Elif/Else -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part E: Number Classification</h2>
+        <p class="text-gray-700">
+            Use `if`, `elif`, and `else` to classify a number as positive, negative, or zero.
+        </p>
+        <textarea id="codeEditorE" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part E: Number Classification
+number = -5
+
+if number > 0:
+    print("The number is positive.")
+# Use elif for the next condition
+# Your code here...
+else:
+    print("The number is zero.")
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('E')" class="btn">Run</button>
+        </div>
+    </div>
+
+    <!-- Part F: Decision-making in a Probability Game -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part F: The Lucky Roll Game</h2>
+        <p class="text-gray-700">
+            Write a script to simulate a lucky die roll game. If you roll a 6, you win big! If you roll a 4 or 5, you win. Otherwise, you lose. Use a random number generator and `if`, `elif`, and `else` to print the result.
+        </p>
+        <textarea id="codeEditorF" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part F: The Lucky Roll Game
+import random
+
+# Simulate rolling a six-sided die
+roll = random.randint(1, 6)
+
+print("You rolled a:", roll)
+
+# Add your if, elif, else statements here
+# Check if the roll is 6
+# Check if the roll is 4 or 5
+# Otherwise, you lose
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('F')" class="btn">Run</button>
+        </div>
+    </div>
+
+    <!-- Console Output Section -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Console Output</h2>
+        <div id="outputConsole" class="console-area text-xs">
+            Your code output will appear here.
+        </div>
+    </div>
+</div>
+
+<script>
+    // This is the core JavaScript function that will run the code based on the part selected.
+    window.runPart = function(partId) {
+        const outputConsole = document.getElementById('outputConsole');
+        outputConsole.textContent = 'Running...\n'; // Clear previous output and show a loading message
+        
+        const print = (message) => {
+            outputConsole.textContent += message + '\n';
+        };
+
+        const getNumbersAndCalculate = (code, vars) => {
+            const values = {};
+            vars.forEach(v => {
+                const match = code.match(new RegExp(`${v}\\s*=\\s*([\\d\.]+)`));
+                if (match) {
+                    values[v] = parseFloat(match[1]);
+                }
+            });
+
+            const probMatch = code.match(/probability\s*=\s*([\w\s\/\+\-]+)/);
+            if (!probMatch) {
+                return { error: "Error: Please complete the probability calculation line." };
+            }
+
+            try {
+                // Simplified evaluation for demonstration
+                let calculation = probMatch[1].trim();
+                let result = eval(calculation.replace(/\b(p_\w+)\b/g, (m, p) => values[p]));
+                
+                return { result: `The probability is: ${result}` };
+            } catch (e) {
+                return { error: "Error: Your calculation is incorrect." };
+            }
+        };
+
+        switch(partId) {
+            case 'A':
+                const codeA = document.getElementById('codeEditorA').value;
+                const resultA = getNumbersAndCalculate(codeA, ['p_2', 'p_5']);
+                if (resultA.error) {
+                    print(resultA.error);
+                } else {
+                    print(resultA.result);
+                }
+                break;
+            case 'B':
+                const codeB = document.getElementById('codeEditorB').value;
+                const matchB = codeB.match(/roll == 2 or\s*([\w\s=<>!]+)/);
+                if (matchB && matchB[1].trim() === "roll == 5:") {
+                    const rollB = Math.floor(Math.random() * 6) + 1;
+                    print(`You rolled a: ${rollB}`);
+                    if (rollB === 2 || rollB === 5) {
+                        print("You rolled a 2 or a 5!");
+                    } else {
+                        print("You rolled something else.");
+                    }
+                } else {
+                    print("Error: The condition in your `if` statement is incorrect. Make sure it's `roll == 5`.");
+                }
+                break;
+            case 'C':
+                const codeC = document.getElementById('codeEditorC').value;
+                const valuesC = {};
+                const favA = codeC.match(/favorable_A\s*=\s*(\d+)/);
+                const totalA = codeC.match(/total_A\s*=\s*(\d+)/);
+                const favB = codeC.match(/favorable_B\s*=\s*(\d+)/);
+                const totalB = codeC.match(/total_B\s*=\s*(\d+)/);
+                const favAandB = codeC.match(/favorable_AandB\s*=\s*(\d+)/);
+                const totalAandB = codeC.match(/total_AandB\s*=\s*(\d+)/);
+
+                if (favA && totalA && favB && totalB && favAandB && totalAandB) {
+                    const probA = parseFloat(favA[1]) / parseFloat(totalA[1]);
+                    const probB = parseFloat(favB[1]) / parseFloat(totalB[1]);
+                    const probAandB = parseFloat(favAandB[1]) / parseFloat(totalAandB[1]);
+                    const result = probA + probB - probAandB;
+                    print(`P(Even) = ${probA}`);
+                    print(`P(>4) = ${probB}`);
+                    print(`P(Even AND >4) = ${probAandB}`);
+                    print(`P(Even OR >4) = ${result}`);
+                } else {
+                    print("Error: Please make sure you have defined all the necessary variables (favorable_A, total_A, favorable_B, total_B, favorable_AandB, total_AandB) and their values.");
+                }
+                break;
+            case 'D':
+                const codeD = document.getElementById('codeEditorD').value;
+                const ageMatchD = codeD.match(/age\s*=\s*(\d+)/);
+                const conditionMatchD = codeD.match(/if\s*([\w\s>=!]+):/);
+
+                if (ageMatchD && conditionMatchD) {
+                    const age = parseInt(ageMatchD[1], 10);
+                    const condition = conditionMatchD[1].trim();
+                    const expectedCondition = "age >= voting_age";
+                    if (condition === expectedCondition) {
+                        if (age >= 18) {
+                            print("You are eligible to vote.");
+                        } else {
+                            print("You are not eligible to vote.");
+                        }
+                    } else {
+                        print(`Error: Your condition "${condition}" is incorrect. Please use "${expectedCondition}".`);
+                    }
+                } else {
+                    print("Error: Please make sure you have defined the `age` variable and completed the `if` condition.");
+                }
+                break;
+            case 'E':
+                const codeE = document.getElementById('codeEditorE').value;
+                const numberMatchE = codeE.match(/number\s*=\s*([-\d\.]+)/);
+                const elifMatchE = codeE.match(/elif\s*number\s*<\s*0:/);
+                
+                if (numberMatchE && elifMatchE) {
+                    const number = parseFloat(numberMatchE[1]);
+                    if (number > 0) {
+                        print("The number is positive.");
+                    } else if (number < 0) {
+                        print("The number is negative.");
+                    } else {
+                        print("The number is zero.");
+                    }
+                } else {
+                    print("Error: Please make sure you have defined the `number` variable and correctly added the `elif` statement to check if the number is less than 0.");
+                }
+                break;
+            case 'F':
+                const codeF = document.getElementById('codeEditorF').value;
+                const rollF = Math.floor(Math.random() * 6) + 1;
+                print("You rolled a:", rollF);
+                
+                let resultF = "";
+                if (rollF === 6) {
+                    if (codeF.includes('if roll == 6:')) {
+                        resultF = "You win big!";
+                    } else {
+                        print("Error: The first `if` condition is not `roll == 6:`. Check your syntax.");
+                        return;
+                    }
+                } else if (rollF === 4 || rollF === 5) {
+                    if (codeF.includes('elif roll == 4 or roll == 5:') || codeF.includes('elif roll in [4, 5]:')) {
+                        resultF = "You win!";
+                    } else {
+                        print("Error: The `elif` condition is not `roll == 4 or roll == 5:`. Check your syntax.");
+                        return;
+                    }
+                } else {
+                    if (codeF.includes('else:')) {
+                        resultF = "You lose.";
+                    } else {
+                        print("Error: The `else` statement is missing. Check your syntax.");
+                        return;
+                    }
+                }
+                print(resultF);
+                break;
+            default:
+                print("Invalid part selected.");
+                break;
+        }
+    };
+</script>
+</body>
+</html>
